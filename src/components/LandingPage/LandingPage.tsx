@@ -1,12 +1,8 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import './LandingPage.css';
 
 /** Change this one line to an App Store link once the app is approved. */
 const AVAILABILITY = 'Coming soon on iPhone';
-
-const INVESTOR_CHARTER_URL =
-  'https://www.sebi.gov.in/legal/circulars/jun-2025/investor-charter-for-investment-advisers_94354.html';
 
 // Every figure on this page is made up and consistent with a ₹1,20,000 month.
 const SPLIT = [
@@ -16,11 +12,28 @@ const SPLIT = [
   { key: 'kept', label: 'Kept', amount: 13 },
 ];
 
-const FINANCES = [
-  { label: 'Savings accounts', detail: '2 accounts', amount: '₹2,10,000' },
-  { label: 'Fixed deposits', detail: '1 deposit', amount: '₹3,00,000' },
-  { label: 'Mutual funds', detail: '4 funds', amount: '₹8,60,000' },
-  { label: 'Stocks', detail: '9 stocks', amount: '₹4,70,000' },
+// Together these show the whole picture. Insurance cover is not part of net worth.
+const PIECES = [
+  { key: 'worth', label: 'Net worth', amount: '₹12,25,000', note: 'You own ₹18,40,000. You owe ₹6,15,000.' },
+  { key: 'funds', label: 'Mutual funds', amount: '₹8,60,000', note: '4 funds' },
+  { key: 'stocks', label: 'Stocks', amount: '₹3,80,000', note: '9 stocks' },
+  { key: 'savings', label: 'Savings', amount: '₹2,10,000', note: '2 accounts' },
+  { key: 'deposits', label: 'Deposits', amount: '₹3,00,000', note: '1 deposit' },
+  { key: 'etfs', label: 'ETFs', amount: '₹90,000', note: '2 ETFs' },
+  { key: 'spent', label: 'Spent last month', amount: '₹1,04,400', note: '₹15,600 kept' },
+  { key: 'cover', label: 'Insurance cover', amount: '₹1,10,00,000', note: '2 policies' },
+  { key: 'loans', label: 'Loans', amount: '₹6,15,000', note: '1 loan' },
+];
+
+const HOLDINGS = [
+  { label: 'Mutual funds', putIn: '₹7,40,000', now: '₹8,60,000' },
+  { label: 'Stocks', putIn: '₹4,10,000', now: '₹3,80,000' },
+  { label: 'ETFs', putIn: '₹80,000', now: '₹90,000' },
+];
+
+const POLICIES = [
+  { label: 'Life', cover: '₹1,00,00,000', note: '1 policy' },
+  { label: 'Health', cover: '₹10,00,000', note: '1 policy' },
 ];
 
 // Five checks of 20 points each, as in the app. They add up to the score.
@@ -35,9 +48,10 @@ const SCORE = CHECKS.reduce((sum, c) => sum + c.points, 0);
 const LOWEST = Math.min(...CHECKS.map((c) => c.points));
 
 const QUESTIONS = [
-  { q: 'How much do I keep?', a: ['About ₹15,600 a month.', 'That is ₹13 of every ₹100.'] },
-  { q: 'What do my EMIs cost?', a: ['₹26,400 a month.', 'That is ₹22 of every ₹100.'] },
   { q: 'What am I worth?', a: ['₹12,25,000.', 'You own ₹18,40,000 and owe ₹6,15,000.'] },
+  { q: 'How much do I keep?', a: ['About ₹15,600 a month.', 'That is ₹13 of every ₹100.'] },
+  { q: 'Do my funds overlap?', a: ['Yes.', 'Four of your funds own the same company.'] },
+  { q: 'What cover do I have?', a: ['₹1 crore of life cover.', '₹10 lakh of health cover.'] },
 ];
 
 function LandingPage() {
@@ -56,60 +70,97 @@ function LandingPage() {
 
       <main>
         <section className="hero">
-          <div className="hero-top">
-            <h1>Where does every ₹100 go?</h1>
-            <p className="lead">Link your bank.<br />Neurofi shows you.</p>
+          <div>
+            <h1>Your whole financial life. <br />Finally together.</h1>
+            <p className="lead">Bank, spending, investments, insurance and loans. One app.</p>
           </div>
           <div>
-            <ul className="split" aria-label="Example: where ₹100 goes in a month">
-              {SPLIT.map((s) => (
-                <li key={s.key} className={`split-${s.key}`} style={{ flexGrow: s.amount }}>
-                  <span className="split-amount">₹{s.amount}</span>
-                  <span className="split-label">{s.label}</span>
+            <ul className="pieces" aria-label="Example: everything Neurofi brings together">
+              {PIECES.map((piece) => (
+                <li key={piece.key} className={`piece piece-${piece.key}`}>
+                  <span className="piece-label">{piece.label}</span>
+                  <span>
+                    <span className="piece-amount">{piece.amount}</span>
+                    <span className="piece-note">{piece.note}</span>
+                  </span>
                 </li>
               ))}
             </ul>
-            <p className="note">An example month</p>
+            <p className="note">Example figures</p>
           </div>
         </section>
 
-        <section className="worth">
-          <h2>All your money.<br />One number.</h2>
-          <p className="lead">Banks, deposits, funds, stocks and loans, together.</p>
-          <div className="phone" role="img" aria-label="Neurofi home screen with example figures. Net worth ₹12,25,000.">
-            <div className="phone-head">
-              <img src="/logo.svg" alt="" width="38" height="38" />
-              <div>
-                <div className="phone-greeting">Good morning</div>
-                <div className="phone-title">Your money today</div>
-              </div>
-            </div>
-            <div className="phone-card">
-              <span className="phone-label">Net worth</span>
-              <span className="phone-total">₹12,25,000</span>
-              <div className="phone-pair">
-                <div><span className="phone-label">You own</span><strong>₹18,40,000</strong></div>
-                <div><span className="phone-label">You owe</span><strong>₹6,15,000</strong></div>
-              </div>
-            </div>
-            <div className="phone-section">Your finances</div>
-            <div className="phone-list">
-              {FINANCES.map((f) => (
-                <div key={f.label} className="phone-row">
-                  <div><strong>{f.label}</strong><span>{f.detail}</span></div>
-                  <strong>{f.amount}</strong>
-                </div>
+        <section className="spending">
+          <h2>Where does every ₹100 go?</h2>
+          <ul className="split" aria-label="Example: where ₹100 goes in a month">
+            {SPLIT.map((s) => (
+              <li key={s.key} className={`split-${s.key}`} style={{ flexGrow: s.amount }}>
+                <span className="split-amount">₹{s.amount}</span>
+                <span className="split-label">{s.label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="portfolio">
+          <div className="half">
+            <h2>Is your portfolio working?</h2>
+            <p className="lead">
+              What you put in. What it is now. And what you never noticed: the same company, in four of your funds.
+            </p>
+            <ul className="holdings">
+              {HOLDINGS.map((h) => (
+                <li key={h.label}>
+                  <span className="holding-label">{h.label}</span>
+                  <span className="holding-values">
+                    <strong>{h.now}</strong>
+                    <span>Put in {h.putIn}</span>
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
+          <div className="half overlap">
+            <svg viewBox="0 0 440 440" role="img" aria-label="Four funds overlapping on one company">
+              <g className="overlap-funds">
+                <circle cx="160" cy="160" r="128" />
+                <circle cx="280" cy="160" r="128" />
+                <circle cx="160" cy="280" r="128" />
+                <circle cx="280" cy="280" r="128" />
+              </g>
+              <circle cx="220" cy="220" r="54" className="overlap-company" />
+              <g textAnchor="middle" className="overlap-text">
+                <text x="102" y="108">Fund A</text>
+                <text x="338" y="108">Fund B</text>
+                <text x="102" y="344">Fund C</text>
+                <text x="338" y="344">Fund D</text>
+                <text x="220" y="216" className="overlap-name">One</text>
+                <text x="220" y="237" className="overlap-name">company</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <section className="insurance">
+          <h2>Are you covered?</h2>
+          <p className="lead">Your policies and your cover, out of the drawer.</p>
+          <ul className="policies">
+            {POLICIES.map((policy) => (
+              <li key={policy.label}>
+                <span className="policy-label">{policy.label}</span>
+                <span className="policy-cover">{policy.cover}</span>
+                <span className="policy-note">{policy.note}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="health">
-          <div className="health-copy">
-            <h2>Is it healthy?</h2>
+          <div className="half health-copy">
+            <h2>Is it all healthy?</h2>
             <p className="lead">One score. Five checks. And the one thing to fix first.</p>
           </div>
-          <div className="health-score">
+          <div className="half">
             <p className="score"><span>{SCORE}</span>/100</p>
             <ul className="checks" aria-label="Example score, out of 20 for each check">
               {CHECKS.map((c) => (
@@ -151,7 +202,7 @@ function LandingPage() {
 
         <section className="close">
           <img src="/logo.svg" alt="" width="88" height="88" />
-          <h2>Know your money.</h2>
+          <h2>Know your money.<br />All of it.</h2>
           <p className="lead">{AVAILABILITY}.</p>
         </section>
       </main>
@@ -163,9 +214,7 @@ function LandingPage() {
           <a href="/privacy-policy.html">Privacy</a>
           <a href="/terms-conditions.html">Terms</a>
           <a href="/refund-cancellation-policy.html">Refunds</a>
-          <a href={INVESTOR_CHARTER_URL} target="_blank" rel="noopener">Investor charter</a>
           <a href="/contact-us.html#grievance">Complaints</a>
-          <Link to="/login">Staff login</Link>
         </nav>
         <p className="home-footer-legal">
           NeuroFi Wealth Advisory. SEBI Registered Investment Adviser, registration no. INA000023029, valid

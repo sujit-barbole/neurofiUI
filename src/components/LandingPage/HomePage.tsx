@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { loadExperience, type Experience } from '../../experience';
 import FundsPage from './FundsPage';
-import LandingPage from './LandingPage';
-import './LandingPage.css';
+import LifePage from './LifePage';
 
 const MF_TITLE = 'Neurofi | Look inside your mutual funds';
 const MF_DESCRIPTION =
@@ -35,8 +34,8 @@ function HomePage() {
     };
   }, [experience]);
 
-  if (experience === null) return <div className="home home-waiting" aria-busy="true" />;
-  return experience === 'mf' ? <FundsPage /> : <LandingPage />;
+  if (experience === null) return <div className="motion-waiting" aria-busy="true" />;
+  return experience === 'mf' ? <FundsPage /> : <LifePage />;
 }
 
 export default HomePage;

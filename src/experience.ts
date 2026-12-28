@@ -1,26 +1,46 @@
-/**
- * Which home page to show. The backend decides, with the same switch the app uses
- * (APP_EXPERIENCE on the server): "pfm" = whole financial life, "mf" = mutual funds first.
- */
+import { useSyncExternalStore } from 'react';
+
+/** Which home page to show: "pfm" is the whole financial life, "mf" is mutual funds first. */
 export type Experience = 'pfm' | 'mf';
 
-const EXPERIENCE_URL = 'https://api.neurofi.in/api/user/experience';
+/** What every visitor sees until they switch. */
+const DEFAULT: Experience = 'mf';
+const KEY = 'neurofi-experience';
 
-/** Visitors never wait longer than this; after it they get "pfm". */
-const WAIT_MS = 2000;
+/** SHA-256 of the 10-digit switch code. Keep the code itself out of this public repo. */
+const CODE_HASH = 'e48b5a87fe7beffa2867bfe2dffe6ebe36211e57dc1f545a8a5f73b615399a52';
 
-/** Never throws: anything other than a clear "mf" means "pfm". */
-export async function loadExperience(): Promise<Experience> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), WAIT_MS);
+const listeners = new Set<() => void>();
+let current = saved();
+
+function saved(): Experience {
   try {
-    const res = await fetch(EXPERIENCE_URL, { signal: controller.signal, cache: 'no-store' });
-    if (!res.ok) return 'pfm';
-    const body: { experience?: string } | null = await res.json();
-    return body?.experience === 'mf' ? 'mf' : 'pfm';
+    const value = localStorage.getItem(KEY);
+    return value === 'pfm' || value === 'mf' ? value : DEFAULT;
   } catch {
-    return 'pfm';
-  } finally {
-    clearTimeout(timer);
+    return DEFAULT; // Storage is blocked: the switch then lasts until the page is reloaded.
   }
+}
+
+export function useExperience() {
+  return useSyncExternalStore((listener) => {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  }, () => current);
+}
+
+/** Swaps the home page in this browser only, if the code is right. */
+export async function switchExperience(code: string): Promise<boolean> {
+  const digits = new TextEncoder().encode(code.replace(/\D/g, ''));
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', digits));
+  if (Array.from(hash, (b) => b.toString(16).padStart(2, '0')).join('') !== CODE_HASH) return false;
+
+  current = current === 'mf' ? 'pfm' : 'mf';
+  try {
+    localStorage.setItem(KEY, current);
+  } catch {
+    // See saved().
+  }
+  listeners.forEach((listener) => listener());
+  return true;
 }

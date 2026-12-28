@@ -2,6 +2,7 @@ import '@fontsource-variable/inter-tight';
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AVAILABILITY } from './availability';
 import { startMoneyField, type Point, type Story as FieldStory } from './moneyField';
+import { SwitchVersion } from './SwitchVersion';
 import './MotionPage.css';
 
 function SiteFooter() {
@@ -14,6 +15,7 @@ function SiteFooter() {
         <a href="/terms-conditions.html">Terms</a>
         <a href="/refund-cancellation-policy.html">Refunds</a>
         <a href="/contact-us.html#grievance">Complaints</a>
+        <SwitchVersion />
       </nav>
       <p className="site-footer-legal">
         NeuroFi Wealth Advisory. SEBI Registered Investment Adviser, registration no. INA000023029, valid

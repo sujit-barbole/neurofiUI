@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { loadExperience, type Experience } from '../../experience';
+import { useEffect } from 'react';
+import { useExperience } from '../../experience';
 import FundsPage from './FundsPage';
 import LifePage from './LifePage';
 
@@ -7,19 +7,9 @@ const MF_TITLE = 'Neurofi | Look inside your mutual funds';
 const MF_DESCRIPTION =
   'See every company your mutual funds own, where they overlap, and whether each fund is earning its fee. Coming soon on iPhone.';
 
-/** Shows the version of the home page the backend asks for, and never swaps it once it is on screen. */
+/** Shows mutual funds or the whole financial life: see experience.ts for the default and the switch. */
 function HomePage() {
-  const [experience, setExperience] = useState<Experience | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    loadExperience().then((value) => {
-      if (!cancelled) setExperience(value);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const experience = useExperience();
 
   // index.html already carries the pfm title and description.
   useEffect(() => {
@@ -34,7 +24,6 @@ function HomePage() {
     };
   }, [experience]);
 
-  if (experience === null) return <div className="motion-waiting" aria-busy="true" />;
   return experience === 'mf' ? <FundsPage /> : <LifePage />;
 }
 

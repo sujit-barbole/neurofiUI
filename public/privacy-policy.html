@@ -8,54 +8,14 @@
     <meta name="description"
         content="How NeuroFi Wealth Advisory collects, uses, stores, and protects your personal and financial data.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
+    <link rel="stylesheet" href="/site.css">
 </head>
 
 <body>
-    <div class="texture-overlay"></div>
-
-    <div class="mobile-sticky-cta" id="mobileStickyCta">
-        <a href="index.html#contact" class="btn btn-primary-mobile">Talk to an Advisor</a>
-    </div>
-
-    <nav class="navbar">
-        <div class="container nav-container">
-            <div class="logo">
-                <a href="index.html">NeuroFi<span class="logo-dot">.</span></a>
-            </div>
-
-            <div class="nav-links" id="navLinks">
-                <a href="index.html#how-it-works">How It Works</a>
-                <a href="index.html#who-we-serve">Who We Serve</a>
-                <a href="index.html#know-your-risk">Know Your Risk</a>
-                <a href="index.html#clarify-your-goals">Clarify Your Goals</a>
-                <a href="index.html#fiduciary">Why NeuroFi</a>
-                <a href="index.html#contact" class="btn btn-nav">Talk to an Advisor</a>
-            </div>
-
-            <button class="hamburger" id="hamburger" aria-label="Menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
-        </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-nav-links">
-            <a href="index.html#how-it-works" class="mobile-link">How It Works</a>
-            <a href="index.html#who-we-serve" class="mobile-link">Who We Serve</a>
-            <a href="index.html#know-your-risk" class="mobile-link">Know Your Risk</a>
-            <a href="index.html#clarify-your-goals" class="mobile-link">Clarify Your Goals</a>
-            <a href="index.html#fiduciary" class="mobile-link">Fiduciary Difference</a>
-        </div>
-    </div>
+    <header class="site-header">
+        <a href="/" class="brand"><img src="/logo.svg" alt="" width="34" height="34"><span>Neuro<span>fi</span></span></a>
+    </header>
 
     <section class="legal-page">
         <div class="container">
@@ -65,8 +25,7 @@
             </div>
 
             <div class="legal-content">
-                <p class="legal-meta">Last updated: 7 July 2026 · Applies to neurofi.com and neurofi.in and the
-                    NeuroFi mobile application.</p>
+                <p class="legal-meta">Last updated: 28 December 2026</p>
 
                 <h2>1. Who We Are</h2>
                 <p>This Privacy Policy is issued by <strong>NeuroFi Wealth Advisory</strong> ("NeuroFi", "we",
@@ -121,7 +80,7 @@
                         provider (Twilio), Account Aggregator partners (such as OneMoney, only with your
                         explicit consent), and cloud/AI infrastructure providers.</li>
                     <li><strong>Regulators and authorities</strong> where required by law, court order, or
-                        regulatory directive (including SEBI, once our registration is granted).</li>
+                        regulatory directive (including SEBI).</li>
                     <li><strong>Successor entities</strong> in the event of a merger, acquisition, or sale of
                         assets, subject to equivalent privacy protections.</li>
                 </ul>
@@ -172,41 +131,22 @@
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="container footer-grid">
-            <div class="footer-brand">
-                <div class="logo">NeuroFi<span class="logo-dot">.</span></div>
-                <p>Judgment, not incentives.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Navigation</h4>
-                <a href="index.html#how-it-works">How It Works</a>
-                <a href="index.html#who-we-serve">Who We Serve</a>
-                <a href="index.html#fiduciary">Why NeuroFi</a>
-                <a href="about-us.html">About Us</a>
-                <a href="contact-us.html">Contact Us</a>
-            </div>
-            <div class="footer-links">
-                <h4>Legal</h4>
-                <a href="privacy-policy.html">Privacy Policy</a>
-                <a href="terms-conditions.html">Terms &amp; Conditions</a>
-                <a href="refund-cancellation-policy.html">Refund &amp; Cancellation Policy</a>
-                <a href="https://www.sebi.gov.in/legal/circulars/jun-2025/investor-charter-for-investment-advisers_94354.html" target="_blank" rel="noopener">SEBI Investor Charter</a>
-            </div>
-            <div class="footer-social">
-                <h4>Connect</h4>
-                <a href="#">LinkedIn</a>
-                <a href="#">YouTube</a>
-            </div>
-        </div>
-        <div class="container footer-bottom">
-            <p class="footer-compliance">SEBI RIA Registration Application In Process (App No. 1670057) · Flat Fee Advisory · Zero Product Commissions · Strict Conflict of Interest Policy</p>
-            <p>&copy; 2026 NeuroFi Wealth Advisory. All rights reserved.</p>
-            <p class="disclaimer">Disclaimer: NeuroFi Wealth Advisory's application for registration as an Investment Adviser with SEBI (Application No. 1670057) is currently under process. NeuroFi does not yet hold SEBI Investment Adviser registration and is not currently authorized to render investment advisory services as a Registered Investment Adviser until such registration is granted. Investment in securities market is subject to market risks; there is no guaranteed or assured return. Past performance is not indicative of future results. Investors must read all related documents carefully and assess their own risk appetite before making investment decisions. NeuroFi does not guarantee specific outcomes or returns. Fee schedules and full disclosures are available upon request at staff@neurofi.com.</p>
-        </div>
+    <footer class="site-footer">
+        <nav aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/about-us.html">About</a>
+            <a href="/contact-us.html">Contact</a>
+            <a href="/privacy-policy.html">Privacy</a>
+            <a href="/terms-conditions.html">Terms</a>
+            <a href="/refund-cancellation-policy.html">Refunds</a>
+            <a href="https://www.sebi.gov.in/legal/circulars/jun-2025/investor-charter-for-investment-advisers_94354.html" target="_blank" rel="noopener">Investor charter</a>
+            <a href="/contact-us.html#grievance">Complaints</a>
+        </nav>
+        <p>NeuroFi Wealth Advisory. SEBI Registered Investment Adviser, registration no. INA000023029, valid from 16 July 2026 until suspended or cancelled.<br>
+            33, 1st Floor, 1st Main, 1st Cross, Lakshmipura Layout, Devasandra, K R Puram, Bengaluru, Karnataka 560036. +91 91136 62144. staff@neurofi.com</p>
+        <p>Investment in securities market are subject to market risks. Read all the related documents carefully before investing. Registration granted by SEBI and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.</p>
+        <p>&copy; 2026 NeuroFi Wealth Advisory.</p>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 
 </html>

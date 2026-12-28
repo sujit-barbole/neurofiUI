@@ -48,7 +48,7 @@ const Login: React.FC = () => {
     <div className="login-page">
       <div className="login-card">
         <div className="login-logo">
-          NeuroFi<span className="login-logo-dot">.</span>
+          Neuro<span className="login-logo-dot">fi</span>
         </div>
         <p className="login-tagline">Sign in to your advisory workspace.</p>
 

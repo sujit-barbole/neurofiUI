@@ -1,10 +1,35 @@
 import { useState, type ReactNode } from 'react';
+import { AVAILABILITY } from './availability';
 import './LandingPage.css';
 
-/** Change this one line to an App Store link once the app is approved. */
-const AVAILABILITY = 'Coming soon on iPhone';
+export function SiteFooter() {
+  return (
+    <footer className="home-footer">
+      <nav aria-label="Footer">
+        <a href="/about-us.html">About</a>
+        <a href="/contact-us.html">Contact</a>
+        <a href="/privacy-policy.html">Privacy</a>
+        <a href="/terms-conditions.html">Terms</a>
+        <a href="/refund-cancellation-policy.html">Refunds</a>
+        <a href="/contact-us.html#grievance">Complaints</a>
+      </nav>
+      <p className="home-footer-legal">
+        NeuroFi Wealth Advisory. SEBI Registered Investment Adviser, registration no. INA000023029, valid
+        from 16 July 2026 until suspended or cancelled.<br />
+        33, 1st Floor, 1st Main, 1st Cross, Lakshmipura Layout, Devasandra, K R Puram, Bengaluru, Karnataka
+        560036. <a href="tel:+919113662144">+91 91136 62144</a>. <a href="mailto:staff@neurofi.com">staff@neurofi.com</a>
+      </p>
+      <p>
+        Investment in securities market are subject to market risks. Read all the related documents carefully
+        before investing. Registration granted by SEBI and certification from NISM in no way guarantee
+        performance of the intermediary or provide any assurance of returns to investors.
+      </p>
+      <p>Figures shown are examples. © 2026 NeuroFi Wealth Advisory.</p>
+    </footer>
+  );
+}
 
-/** Header and footer shared by both versions of the home page. */
+/** Header and footer around the pfm home page. */
 export function SiteFrame({ children }: { children?: ReactNode }) {
   return (
     <div className="home">
@@ -18,28 +43,7 @@ export function SiteFrame({ children }: { children?: ReactNode }) {
 
       <main>{children}</main>
 
-      <footer className="home-footer">
-        <nav aria-label="Footer">
-          <a href="/about-us.html">About</a>
-          <a href="/contact-us.html">Contact</a>
-          <a href="/privacy-policy.html">Privacy</a>
-          <a href="/terms-conditions.html">Terms</a>
-          <a href="/refund-cancellation-policy.html">Refunds</a>
-          <a href="/contact-us.html#grievance">Complaints</a>
-        </nav>
-        <p className="home-footer-legal">
-          NeuroFi Wealth Advisory. SEBI Registered Investment Adviser, registration no. INA000023029, valid
-          from 16 July 2026 until suspended or cancelled.<br />
-          33, 1st Floor, 1st Main, 1st Cross, Lakshmipura Layout, Devasandra, K R Puram, Bengaluru, Karnataka
-          560036. <a href="tel:+919113662144">+91 91136 62144</a>. <a href="mailto:staff@neurofi.com">staff@neurofi.com</a>
-        </p>
-        <p>
-          Investment in securities market are subject to market risks. Read all the related documents carefully
-          before investing. Registration granted by SEBI and certification from NISM in no way guarantee
-          performance of the intermediary or provide any assurance of returns to investors.
-        </p>
-        <p>Figures shown are examples. © 2026 NeuroFi Wealth Advisory.</p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

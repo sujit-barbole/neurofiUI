@@ -478,7 +478,7 @@ const AN = (() => {
   //
   //  Strategy: GET /analyst/reports (bulk) is a cheap DB-only read returning
   //  whatever has already been generated — fetched once per client and cached,
-  //  same pattern as Input Review. The expensive part (Claude/LLM call) is
+  //  same pattern as Input Review. The expensive part (LLM call) is
   //  POST /analyst/reports/{reportType}, which is ONLY triggered by an explicit
   //  "Run Analysis" click, and only once per report type per client for the
   //  rest of its lifetime: once reportsCache[type] is populated (whether from

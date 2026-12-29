@@ -13,7 +13,6 @@ function SiteFooter() {
         <a href="/contact-us.html">Contact</a>
         <a href="/privacy-policy.html">Privacy</a>
         <a href="/terms-conditions.html">Terms</a>
-        <a href="/refund-cancellation-policy.html">Refunds</a>
         <a href="/contact-us.html#grievance">Complaints</a>
         <SwitchVersion />
       </nav>

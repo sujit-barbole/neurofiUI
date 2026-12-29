@@ -1,6 +1,5 @@
 import '@fontsource-variable/inter-tight';
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
-import { AVAILABILITY } from './availability';
 import { startMoneyField, type Point, type Story as FieldStory } from './moneyField';
 import { SwitchVersion } from './SwitchVersion';
 import './MotionPage.css';
@@ -48,7 +47,6 @@ export function MotionPage<P extends Point>({ story, className = '', children }:
     <div className={`motion ${className}`.trim()} ref={root}>
       <header className="top">
         <a href="/"><img src="/logo.svg" alt="" width="32" height="32" />Neurofi</a>
-        <span className="pill">{AVAILABILITY}</span>
       </header>
       <main>{children}</main>
       <div data-light><SiteFooter /></div>
@@ -199,7 +197,6 @@ export function EndSection({ title }: { title: ReactNode }) {
     <section className="end">
       <canvas aria-hidden="true" />
       <h2>{title}</h2>
-      <p className="lead">{AVAILABILITY}.</p>
     </section>
   );
 }

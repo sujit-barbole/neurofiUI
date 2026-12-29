@@ -5,7 +5,7 @@ import LifePage from './LifePage';
 
 const MF_TITLE = 'Neurofi | Look inside your mutual funds';
 const MF_DESCRIPTION =
-  'See every company your mutual funds own, where they overlap, and whether each fund is earning its fee. Coming soon on iPhone.';
+  'See every company your mutual funds own, where they overlap, and whether each fund is earning its fee.';
 
 /** Shows mutual funds or the whole financial life: see experience.ts for the default and the switch. */
 function HomePage() {
